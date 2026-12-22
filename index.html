@@ -135,17 +135,31 @@ function setLogged(email) {
   if (email) loadData();
 }
 
+function hasSchedule(value) {
+  return !!(value && (
+    (value.studenti && value.studenti.length) ||
+    (value.orari && Object.keys(value.orari).length) ||
+    (value.libri && Object.keys(value.libri).length)
+  ));
+}
+
 async function loadData() {
   if (!currentEmail) return;
-  const local = localStorage.getItem('orario.data.' + currentEmail);
-  if (local) {
-    try { data = JSON.parse(local); } catch { data = { studenti: [] }; }
+  const localRaw = localStorage.getItem('orario.data.' + currentEmail);
+  let local = null;
+  if (localRaw) {
+    try { local = JSON.parse(localRaw); } catch { local = null; }
   }
+  data = local || { studenti: [] };
   try {
     const r = await fetch('/api/data', { headers: { Authorization: currentEmail } });
     if (r.ok) {
       const remote = await r.json();
-      if (remote && (remote.studenti || remote.orari || remote.libri)) data = remote;
+      if (hasSchedule(remote)) data = remote;
+      else if (hasSchedule(local)) {
+        data = local;
+        await saveData();
+      }
     }
   } catch {}
   renderStudents();

@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
       const stored = await loadJson(pathname);
-      return res.status(200).json(stored || { studenti: [], orari: {}, libri: {} });
+      return res.status(200).json(stored || {});
     }
 
     if (req.method === 'POST') {
@@ -25,6 +25,6 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (err) {
     console.error(err);
-    return res.status(500).json({ error: err.message || 'Blob error' });
+    return res.status(500).json({ error: err.message || 'Store error' });
   }
 }

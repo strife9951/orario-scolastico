@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@simplewebauthn/server": "13.1.1",
-    "@vercel/blob": "0.27.3"
+    "@simplewebauthn/server": "13.1.1"
   }
 }
