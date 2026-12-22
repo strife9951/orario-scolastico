@@ -87,7 +87,7 @@ let currentEmail = localStorage.getItem('orario.email') || null;
 let session = localStorage.getItem('orario.session') || null;
 (function () {
   var params = new URLSearchParams(location.search);
-  if (params.get('qui') === '1' || window.self !== window.top || session) return;
+  if (params.get('qui') === '1' || window.self !== window.top || currentEmail || session) return;
   location.replace('https://dashboard.pkmn.space/?app=' + encodeURIComponent(location.origin + '/'));
 })();
 let data = { studenti: [] };
